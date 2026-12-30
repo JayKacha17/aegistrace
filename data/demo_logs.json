@@ -1,0 +1,79 @@
+[
+  {
+    "timestamp": "2026-12-28T02:05:12Z",
+    "source": "auth_logs",
+    "user": "priya.patel",
+    "ip": "103.21.58.14",
+    "location": "Mumbai, IN",
+    "event": "login_success",
+    "status": "normal",
+    "details": "Standard VPN login"
+  },
+  {
+    "timestamp": "2026-12-28T02:10:04Z",
+    "source": "web_logs",
+    "user": "anonymous",
+    "ip": "185.220.101.45",
+    "location": "Moscow, RU",
+    "event": "http_scan",
+    "status": "404_not_found",
+    "details": "Rapidly requested /admin, /wp-login, /api/config (45 requests in 10s)"
+  },
+  {
+    "timestamp": "2026-12-28T02:14:01Z",
+    "source": "auth_logs",
+    "user": "rohan.sharma",
+    "ip": "185.220.101.45",
+    "location": "Moscow, RU",
+    "event": "login_failed",
+    "status": "failed",
+    "details": "Invalid password (attempt 4 of 4 in 20 seconds)"
+  },
+  {
+    "timestamp": "2026-12-28T02:14:28Z",
+    "source": "auth_logs",
+    "user": "rohan.sharma",
+    "ip": "185.220.101.45",
+    "location": "Moscow, RU",
+    "event": "login_success",
+    "status": "success",
+    "details": "Successful login after multiple failures from unusual country"
+  },
+  {
+    "timestamp": "2026-12-28T02:16:40Z",
+    "source": "web_logs",
+    "user": "priya.patel",
+    "ip": "103.21.58.14",
+    "location": "Mumbai, IN",
+    "event": "page_view",
+    "status": "200_ok",
+    "details": "Accessed /dashboard/reports"
+  },
+  {
+    "timestamp": "2026-12-28T02:18:15Z",
+    "source": "endpoint_logs",
+    "user": "rohan.sharma",
+    "host": "WKSTN-042",
+    "event": "process_execution",
+    "status": "warning",
+    "details": "Executed: powershell.exe -enc net localgroup Administrators rohan.sharma /add"
+  },
+  {
+    "timestamp": "2026-12-28T02:21:09Z",
+    "source": "cloud_logs",
+    "user": "rohan.sharma",
+    "ip": "185.220.101.45",
+    "event": "s3_policy_change",
+    "status": "critical",
+    "details": "Changed bucket 'company-customer-backups' access from PRIVATE to PUBLIC"
+  },
+  {
+    "timestamp": "2026-12-28T02:25:33Z",
+    "source": "database_logs",
+    "user": "rohan.sharma",
+    "host": "PROD-DB-01",
+    "event": "bulk_export",
+    "status": "critical",
+    "details": "Query 'SELECT * FROM customers_pii' exported 50,000 rows (450 MB)"
+  }
+]

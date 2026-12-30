@@ -1,0 +1,56 @@
+[
+  {
+    "format": "plain_text",
+    "payload": "2026-12-28T02:05:12Z auth user=priya.patel src_ip=103.21.58.14 location=\"Mumbai, IN\" event=login_success status=normal Standard VPN login"
+  },
+  {
+    "format": "space_separated",
+    "payload": "185.220.101.45 - anonymous [28/Dec/2026:02:10:04 +0000] \"GET /admin,/wp-login,/api/config HTTP/1.1\" 404 512 (45 requests in 10s)"
+  },
+  {
+    "format": "plain_text",
+    "payload": "2026-12-28T02:14:01Z auth user=rohan.sharma src_ip=185.220.101.45 location=\"Moscow, RU\" event=login_failed status=failed Invalid password (attempt 4 of 4 in 20 seconds)"
+  },
+  {
+    "format": "plain_text",
+    "payload": "2026-12-28T02:14:28Z auth user=rohan.sharma src_ip=185.220.101.45 location=\"Moscow, RU\" event=login_success status=success Successful login after multiple failures from unusual country"
+  },
+  {
+    "format": "space_separated",
+    "payload": "103.21.58.14 - priya.patel [28/Dec/2026:02:16:40 +0000] \"GET /dashboard/reports HTTP/1.1\" 200 4096"
+  },
+  {
+    "format": "xml",
+    "payload": "<Event><System><TimeCreated SystemTime=\"2026-12-28T02:18:15Z\"/><Computer>WKSTN-042</Computer></System><EventData><Data Name=\"TargetUserName\">rohan.sharma</Data><Data Name=\"CommandLine\">powershell.exe -enc net localgroup Administrators rohan.sharma /add</Data></EventData></Event>"
+  },
+  {
+    "format": "xml",
+    "payload": "<Event><System><TimeCreated SystemTime=\"2026-12-28T02:19:40Z\"/><Computer>WKSTN-042</Computer></System><EventData><Data Name=\"TargetUserName\">rohan.sharma</Data><Data Name=\"CommandLine\">psexec.exe \\\\PROD-DB-01 -u rohan.sharma cmd.exe /c whoami</Data></EventData></Event>"
+  },
+  {
+    "format": "json",
+    "payload": {
+      "eventTime": "2026-12-28T02:21:09Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "s3_policy_change",
+      "sourceIPAddress": "185.220.101.45",
+      "status": "critical",
+      "userIdentity": {
+        "userName": "rohan.sharma"
+      },
+      "details": "Changed bucket 'company-customer-backups' access from PRIVATE to PUBLIC"
+    }
+  },
+  {
+    "format": "csv",
+    "payload": "timestamp,source,user,db_host,event,status,query\n2026-12-28T02:25:33Z,database_logs,rohan.sharma,PROD-DB-01,bulk_export,critical,\"Query 'SELECT * FROM customers_pii' exported 50,000 rows (450 MB)\""
+  },
+  {
+    "format": "space_separated",
+    "payload": "45.133.1.99 - anonymous [28/Dec/2026:02:27:10 +0000] \"GET /.env HTTP/1.1\" 404 210"
+  },
+  {
+    "format": "plain_text",
+    "payload": "2026-12-28T02:28:02Z auth user=dev.intern src_ip=45.133.1.99 location=\"Unknown\" event=login_failed status=failed Invalid password (attempt 2 of 2)"
+  }
+]

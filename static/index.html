@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisTrace — Multi-Stage Cyberattack Detection &amp; Correlation</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --panel-alt: #172033;
+      --border: #232f46;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #38bdf8;
+      --critical: #ef4444;
+      --high: #f97316;
+      --medium: #eab308;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(18, 24, 38, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #06101d;
+    }
+    .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand span { font-size: 12px; color: var(--muted); display: block; }
+    .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); transform: translateY(-1px); }
+    button.primary { background: linear-gradient(135deg, #0284c7, #4f46e5); border-color: transparent; }
+    button.violet { background: linear-gradient(135deg, #7c3aed, #2563eb); border-color: transparent; }
+    button.danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    button.success { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
+    button.live-on { background: rgba(34, 197, 94, 0.2); border-color: #22c55e; color: #86efac; }
+    button:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+    main { max-width: 1380px; margin: 0 auto; padding: 22px 28px; display: grid; gap: 18px; }
+    .top-grid { display: grid; grid-template-columns: 310px 1fr; gap: 18px; }
+    .mid-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+    @media (max-width: 980px) {
+      .top-grid, .mid-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .card-title {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Live Alert Banner */
+    .alert-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 13px;
+    }
+    .alert-banner.visible { display: flex; }
+
+    /* Raw Ingest Drawer */
+    .drawer { display: none; }
+    .drawer.open { display: block; }
+    textarea {
+      width: 100%; min-height: 100px; background: #080c13; color: #e2e8f0;
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; resize: vertical;
+    }
+    select {
+      background: var(--panel-alt); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 10px; border-radius: 8px; font-size: 12.5px;
+    }
+
+    /* Prioritized Queue */
+    .queue-list { display: flex; gap: 10px; flex-wrap: wrap; }
+    .queue-item {
+      flex: 1 1 260px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .queue-item:hover, .queue-item.active {
+      border-color: var(--accent);
+      background: #1b2842;
+    }
+
+    /* Gauge */
+    .gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .gauge-svg { width: 185px; height: 120px; }
+    .score-num { font-size: 36px; font-weight: 800; fill: var(--text); }
+    .score-sub { font-size: 10.5px; fill: var(--muted); letter-spacing: 0.08em; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .badge.CRITICAL { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    .badge.HIGH { background: rgba(249,115,22,0.18); color: #fdba74; border: 1px solid rgba(249,115,22,0.4); }
+    .badge.MEDIUM { background: rgba(234,179,8,0.18); color: #fde047; border: 1px solid rgba(234,179,8,0.4); }
+    .badge.LOW, .badge.NORMAL { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+    .fmt-tag {
+      display: inline-block; padding: 2px 6px; border-radius: 6px; font-size: 10px;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .tactic-tag {
+      display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+      background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35);
+    }
+
+    .entities { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .pill {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      color: var(--text);
+    }
+    .pill b { color: var(--accent); font-weight: 600; margin-right: 4px; }
+
+    /* Visual Attack Path */
+    .attack-path {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 10px 12px; background: #0c121e; border: 1px solid var(--border); border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .path-node {
+      background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; font-size: 12px;
+    }
+    .path-node small { display: block; font-size: 10px; color: var(--accent); text-transform: uppercase; }
+    .path-arrow { color: var(--muted); font-weight: 800; font-size: 15px; }
+
+    /* Timeline & Explainability */
+    .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; }
+    .stage-node {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .stage-node:hover, .stage-node.active { border-color: var(--accent); background: #1c2840; }
+    .stage-node .time { font-size: 10.5px; color: var(--accent); font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    .stage-node .name { font-size: 12.5px; font-weight: 700; margin: 5px 0 2px; }
+    .stage-node .meta { font-size: 11px; color: var(--muted); }
+
+    .explain-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 12px; margin-top: 12px; }
+    @media (max-width: 820px) { .explain-grid { grid-template-columns: 1fr; } }
+    .factors-box {
+      background: #080c13; border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      display: grid; gap: 8px; align-content: start;
+    }
+    .factor-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12px; padding: 5px 8px; background: var(--panel-alt); border-radius: 7px;
+    }
+    .json-box {
+      background: #080c13;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: #a5f3fc;
+      overflow-x: auto;
+      max-height: 195px;
+      white-space: pre;
+    }
+
+    /* Mitigations & Feedback */
+    .rec-list { display: grid; gap: 9px; }
+    .rec-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px;
+      font-size: 12.5px;
+    }
+    .feedback-bar {
+      display: flex; gap: 10px; align-items: center; justify-content: space-between;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Spike Chart */
+    .chart-box { width: 100%; height: 180px; }
+
+    /* Tables */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .filter-btn { padding: 5px 10px; font-size: 12px; border-radius: 999px; }
+    .filter-btn.active { background: var(--accent); color: #07111e; border-color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { text-align: left; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    td { padding: 9px 10px; border-bottom: 1px solid rgba(35,47,70,0.55); vertical-align: top; }
+    tr.anomalous { background: rgba(239, 68, 68, 0.06); }
+    .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #1e293b; border: 1px solid var(--accent);
+      color: var(--text); padding: 10px 16px; border-radius: 10px; font-size: 13px; display: none; z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">AT</div>
+      <div>
+        <h1>AegisTrace</h1>
+        <span>Intelligent Multi-Stage Cyberattack Detection &amp; Threat Correlation</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="violet" id="btnMixedDemo">Run 5-Format Attack</button>
+      <button class="primary" id="btnDemo">Run JSON Demo</button>
+      <button id="btnToggleRaw">Paste Raw Logs</button>
+      <button id="btnLiveToggle">Live Feed: OFF</button>
+      <button id="btnRetrain">Retrain AI</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="alert-banner" id="alertBanner">
+      <div>
+        <strong id="bannerTitle">REAL-TIME CRITICAL ALERT</strong> —
+        <span id="bannerText">Correlated multi-stage attack detected.</span>
+      </div>
+      <button onclick="document.getElementById('alertBanner').classList.remove('visible')">Dismiss</button>
+    </div>
+
+    <section class="card drawer" id="rawDrawer">
+      <div class="card-title">
+        <span>Multi-Format Raw Ingestion (JSON / XML / CSV / Nginx / Plain Text)</span>
+        <span class="mono">Auto-detects format &amp; normalizes</span>
+      </div>
+      <textarea id="rawInput" placeholder='Paste raw logs here — e.g. Nginx line, XML <Event>, CSV with header, JSON, or plain text'></textarea>
+      <div style="display:flex; gap:10px; align-items:center; justify-content:space-between; margin-top:10px; flex-wrap:wrap;">
+        <div style="display:flex; gap:8px; align-items:center;">
+          <label style="font-size:12px; color:var(--muted);">Source hint:</label>
+          <select id="rawSourceHint">
+            <option value="">Auto-detect</option>
+            <option value="auth_logs">auth_logs</option>
+            <option value="web_logs">web_logs</option>
+            <option value="endpoint_logs">endpoint_logs</option>
+            <option value="cloud_logs">cloud_logs</option>
+            <option value="database_logs">database_logs</option>
+          </select>
+          <label style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:5px;">
+            <input type="checkbox" id="rawResetWindow" /> Reset window
+          </label>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="btnLoadSampleRaw">Load Sample XML</button>
+          <button class="primary" id="btnSubmitRaw">Ingest &amp; Analyze</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="priorityCard" style="display:none;">
+      <div class="card-title">
+        <span>Prioritized Active Threats (Ranked by Risk Score)</span>
+        <span class="mono" id="queueCount">0 incidents</span>
+      </div>
+      <div class="queue-list" id="incidentQueue"></div>
+    </section>
+
+    <section class="top-grid">
+      <div class="card">
+        <div class="card-title">
+          <span>Incident Risk Score</span>
+          <span class="badge NORMAL" id="severityBadge">IDLE</span>
+        </div>
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 200 130">
+            <path d="M 20 110 A 80 80 0 0 1 180 110" fill="none" stroke="#1e293b" stroke-width="16" stroke-linecap="round"/>
+            <path id="gaugeArc" d="M 20 110 A 80 80 0 0 1 180 110" fill="none" stroke="#38bdf8" stroke-width="16" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+            <text x="100" y="92" text-anchor="middle" class="score-num" id="riskScoreText">0</text>
+            <text x="100" y="114" text-anchor="middle" class="score-sub">OUT OF 100</text>
+          </svg>
+        </div>
+        <div style="margin-top:8px; font-size:13px; font-weight:600;" id="incidentTitle">Loading demo...</div>
+        <div style="margin-top:4px; font-size:12px; color:var(--muted);" id="incidentSummary">No active multi-stage correlation yet.</div>
+        <div class="entities" id="tacticPills"></div>
+        <div class="entities" id="entityPills"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Reconstructed Attack Path &amp; Explainable Timeline</span>
+          <span class="mono" id="stageCount">0 / 5 sources</span>
+        </div>
+        <div class="attack-path" id="attackPathContainer"></div>
+        <div class="timeline" id="timelineContainer"></div>
+        <div class="explain-grid">
+          <div class="factors-box" id="explainFactorsBox">
+            <div style="font-size:11px; color:var(--muted); text-transform:uppercase;">AI Explainability Factors</div>
+          </div>
+          <div class="json-box" id="jsonInspector">// Select a timeline stage to inspect raw + normalized JSON</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mid-grid">
+      <div class="card">
+        <div class="card-title">
+          <span>Automated Response &amp; Analyst Feedback</span>
+          <span class="mono" id="feedbackState">status: open</span>
+        </div>
+        <div class="rec-list" id="recommendationsList">
+          <div style="color:var(--muted); font-size:13px;">Recommended mitigations appear when an incident is correlated.</div>
+        </div>
+        <div class="feedback-bar">
+          <span style="font-size:12px; color:var(--muted);">Retrain baselines with analyst decision:</span>
+          <div style="display:flex; gap:8px;">
+            <button class="success" id="btnConfirm" disabled>Confirm Threat</button>
+            <button class="danger" id="btnFalsePos" disabled>Mark as False Positive</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Anomaly Score Spike Across Log Stream</span>
+          <span class="mono">Threshold: 0.60</span>
+        </div>
+        <svg class="chart-box" id="spikeChart" viewBox="0 0 520 170"></svg>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Investigation History (Persisted in SQLite)</span>
+        <span class="mono" id="historyCount">0 investigations</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Incident ID</th>
+              <th>Title</th>
+              <th>Severity / Risk</th>
+              <th>Tactics</th>
+              <th>Verdict</th>
+              <th>Mitigations</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Live Normalized &amp; Scored Log Stream</span>
+        <span class="mono" id="logCounts">0 events</span>
+      </div>
+      <div class="filters" id="filterBar">
+        <button class="filter-btn active" data-source="all">All</button>
+        <button class="filter-btn" data-source="auth_logs">Auth</button>
+        <button class="filter-btn" data-source="web_logs">Web</button>
+        <button class="filter-btn" data-source="endpoint_logs">Endpoint</button>
+        <button class="filter-btn" data-source="cloud_logs">Cloud</button>
+        <button class="filter-btn" data-source="database_logs">Database</button>
+        <button class="filter-btn" data-source="anomalous">Anomalies Only</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Time (UTC)</th>
+              <th>Source</th>
+              <th>Format</th>
+              <th>User / Host</th>
+              <th>IP</th>
+              <th>Score</th>
+              <th>Explainable AI Assessment</th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let activeIncidents = [];
+    let currentIncident = null;
+    let allLogs = [];
+    let historyList = [];
+    let activeFilter = "all";
+    let liveTimer = null;
+    let lastAlertedKey = "";
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(() => { el.style.display = "none"; }, 3200);
+    }
+
+    function updateGauge(score, severity) {
+      const arc = document.getElementById("gaugeArc");
+      const maxLen = 251.2;
+      const offset = maxLen - (maxLen * Math.min(100, Math.max(0, score)) / 100);
+      arc.style.transition = "stroke-dashoffset 0.7s ease, stroke 0.3s ease";
+      arc.style.strokeDashoffset = offset;
+      arc.style.stroke = score >= 85 ? "#ef4444" : score >= 65 ? "#f97316" : score >= 40 ? "#eab308" : "#22c55e";
+      document.getElementById("riskScoreText").textContent = score;
+      const badge = document.getElementById("severityBadge");
+      badge.textContent = severity;
+      badge.className = `badge ${severity}`;
+    }
+
+    function renderPriorityQueue(incidents) {
+      activeIncidents = incidents || [];
+      const card = document.getElementById("priorityCard");
+      if (!activeIncidents.length) {
+        card.style.display = "none";
+        return;
+      }
+      card.style.display = "block";
+      document.getElementById("queueCount").textContent = `${activeIncidents.length} prioritized incident(s)`;
+      const queue = document.getElementById("incidentQueue");
+      queue.innerHTML = activeIncidents.map((inc, idx) => `
+        <div class="queue-item ${currentIncident && currentIncident.id === inc.id ? "active" : ""}" data-id="${inc.id}">
+          <div>
+            <div style="font-size:12.5px; font-weight:700;">#${idx + 1} ${inc.title}</div>
+            <div class="mono" style="color:var(--muted);">${inc.users.join(", ") || "unknown"} • ${inc.sources_hit.length} sources</div>
+          </div>
+          <span class="badge ${inc.severity}">${inc.risk_score}/100 ${inc.severity}</span>
+        </div>
+      `).join("");
+
+      queue.querySelectorAll(".queue-item").forEach(el => {
+        el.addEventListener("click", () => {
+          const found = activeIncidents.find(i => i.id === el.dataset.id);
+          if (found) renderIncident(found);
+        });
+      });
+    }
+
+    function renderIncident(inc) {
+      currentIncident = inc;
+      renderPriorityQueue(activeIncidents);
+      if (!inc) {
+        updateGauge(0, "NORMAL");
+        document.getElementById("incidentTitle").textContent = "No correlated threats";
+        document.getElementById("incidentSummary").textContent = "All activity falls below cross-source correlation rules.";
+        document.getElementById("tacticPills").innerHTML = "";
+        document.getElementById("entityPills").innerHTML = "";
+        document.getElementById("attackPathContainer").innerHTML = "";
+        document.getElementById("timelineContainer").innerHTML = "";
+        document.getElementById("recommendationsList").innerHTML = "";
+        document.getElementById("btnConfirm").disabled = true;
+        document.getElementById("btnFalsePos").disabled = true;
+        return;
+      }
+
+      updateGauge(inc.risk_score, inc.severity);
+      document.getElementById("incidentTitle").textContent = inc.title;
+      document.getElementById("incidentSummary").textContent = inc.summary;
+      document.getElementById("stageCount").textContent = `${inc.sources_hit.length} / 5 sources`;
+      document.getElementById("feedbackState").textContent = `status: ${inc.feedback_status}`;
+      document.getElementById("btnConfirm").disabled = false;
+      document.getElementById("btnFalsePos").disabled = false;
+
+      if (inc.severity === "CRITICAL" || inc.severity === "HIGH") {
+        const alertKey = `${inc.id}:${inc.timeline.length}`;
+        if (alertKey !== lastAlertedKey) {
+          lastAlertedKey = alertKey;
+          document.getElementById("bannerTitle").textContent = `${inc.severity} (${inc.risk_score}/100)`;
+          document.getElementById("bannerText").textContent = `${inc.title} — ${inc.summary}`;
+          document.getElementById("alertBanner").classList.add("visible");
+        }
+      }
+
+      document.getElementById("tacticPills").innerHTML = (inc.detected_tactics || [])
+        .map(t => `<span class="tactic-tag">${t}</span>`).join("");
+
+      const pills = [
+        ...inc.users.map(u => `<span class="pill"><b>User</b>${u}</span>`),
+        ...inc.ips.map(i => `<span class="pill"><b>IP</b>${i}</span>`),
+        ...inc.hosts.map(h => `<span class="pill"><b>Host</b>${h}</span>`),
+      ];
+      document.getElementById("entityPills").innerHTML = pills.join("");
+
+      const pathEl = document.getElementById("attackPathContainer");
+      const nodes = inc.attack_path || [];
+      pathEl.innerHTML = nodes.map((node, i) => `
+        <div class="path-node">
+          <small>${node.kind}</small>
+          <strong>${node.label}</strong>
+        </div>${i < nodes.length - 1 ? '<span class="path-arrow">→</span>' : ""}
+      `).join("");
+
+      const tl = document.getElementById("timelineContainer");
+      tl.innerHTML = inc.timeline.map((st, idx) => `
+        <div class="stage-node ${idx === 0 ? "active" : ""}" data-idx="${idx}">
+          <div class="time">
+            <span>${st.timestamp.slice(11, 16)} UTC • ${(st.anomaly_score * 100).toFixed(0)}%</span>
+            <span class="fmt-tag">${st.source_format || "json"}</span>
+          </div>
+          <div class="name">${st.stage}</div>
+          <div class="meta">${st.source} • ${st.event}</div>
+        </div>
+      `).join("");
+
+      const inspect = (idx) => {
+        document.querySelectorAll(".stage-node").forEach(n => n.classList.remove("active"));
+        const node = tl.querySelector(`[data-idx="${idx}"]`);
+        if (node) node.classList.add("active");
+        const st = inc.timeline[idx];
+        const factors = st.explanation_factors || [];
+        document.getElementById("explainFactorsBox").innerHTML = `
+          <div style="font-size:11px; color:var(--muted); text-transform:uppercase;">AI Explainability (${st.stage})</div>
+          <div style="font-size:12px; color:var(--text);">${st.summary}</div>
+          ${factors.length
+            ? factors.map(f => `
+                <div class="factor-row">
+                  <span class="mono">${f.factor}</span>
+                  <span class="badge ${f.impact === "high" ? "CRITICAL" : "MEDIUM"}">${f.value}</span>
+                </div>`).join("")
+            : '<div class="mono" style="color:var(--muted);">No elevated feature deviations recorded.</div>'
+          }
+        `;
+        document.getElementById("jsonInspector").textContent = JSON.stringify(st, null, 2);
+      };
+      tl.querySelectorAll(".stage-node").forEach(node => {
+        node.addEventListener("click", () => inspect(Number(node.dataset.idx)));
+      });
+      if (inc.timeline.length > 0) inspect(0);
+
+      const recEl = document.getElementById("recommendationsList");
+      recEl.innerHTML = inc.recommendations.map(rec => {
+        const applied = inc.mitigations_applied.includes(rec);
+        return `
+          <div class="rec-item">
+            <span>${rec}</span>
+            <button class="${applied ? "success" : ""}" data-action="${rec.replace(/"/g, "&quot;")}" ${applied ? "disabled" : ""}>
+              ${applied ? "Applied" : "Execute"}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      recEl.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const action = btn.dataset.action;
+          const res = await fetch(`/incidents/${inc.id}/mitigate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            inc.mitigations_applied = data.mitigations_applied;
+            renderIncident(inc);
+            refreshHistory();
+            toast("Containment action recorded");
+          }
+        });
+      });
+    }
+
+    function renderChart(logs) {
+      const svg = document.getElementById("spikeChart");
+      const ordered = [...logs].sort((a, b) => a.log.timestamp.localeCompare(b.log.timestamp));
+      if (!ordered.length) { svg.innerHTML = ""; return; }
+      const w = 520, h = 150, pad = 28;
+      const barW = Math.max(14, Math.min(40, (w - pad * 2) / ordered.length - 6));
+      const threshY = h - 0.60 * (h - 24);
+      let html = `<line x1="${pad}" y1="${threshY}" x2="${w - 10}" y2="${threshY}" stroke="#eab308" stroke-dasharray="4 4" stroke-width="1.2"/>`;
+      ordered.forEach((item, idx) => {
+        const x = pad + idx * ((w - pad * 2) / ordered.length) + 3;
+        const barH = Math.max(4, item.anomaly_score * (h - 24));
+        const y = h - barH;
+        const color = item.is_anomalous ? "#ef4444" : "#22c55e";
+        html += `<rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="4" fill="${color}" opacity="0.88"><title>${item.log.source} (${item.log.source_format}): ${item.anomaly_score}</title></rect>`;
+        html += `<text x="${x + barW / 2}" y="${h + 14}" text-anchor="middle" fill="#8b9bb4" font-size="9">${item.log.timestamp.slice(11, 16)}</text>`;
+      });
+      svg.innerHTML = html;
+    }
+
+    function renderLogs() {
+      const filtered = allLogs.filter(item => {
+        if (activeFilter === "all") return true;
+        if (activeFilter === "anomalous") return item.is_anomalous;
+        return item.log.source === activeFilter;
+      });
+      document.getElementById("logCounts").textContent = `${filtered.length} shown (${allLogs.length} total)`;
+      const tbody = document.getElementById("logTableBody");
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="${item.is_anomalous ? "anomalous" : ""}">
+          <td class="mono">${item.log.timestamp.slice(11, 19)}</td>
+          <td class="mono">${item.log.source}</td>
+          <td><span class="fmt-tag">${item.log.source_format}</span></td>
+          <td>${item.log.user || "-"} ${item.log.host ? `<span class="mono" style="color:var(--muted)">(${item.log.host})</span>` : ""}</td>
+          <td class="mono">${item.log.ip || "-"}</td>
+          <td><span class="badge ${item.is_anomalous ? "CRITICAL" : "NORMAL"}">${(item.anomaly_score * 100).toFixed(0)}%</span></td>
+          <td>
+            ${item.reason}
+            ${(item.explanation_factors || []).length
+              ? `<div class="mono" style="color:#93c5fd; margin-top:3px;">Signals: ${item.explanation_factors.map(f => `${f.factor}=${f.value}`).join(" | ")}</div>`
+              : `<span class="mono" style="color:var(--muted)">[${item.model_name}]</span>`
+            }
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderHistory(items) {
+      historyList = items || [];
+      document.getElementById("historyCount").textContent = `${historyList.length} saved investigations`;
+      const tbody = document.getElementById("historyTableBody");
+      tbody.innerHTML = historyList.map(inc => `
+        <tr>
+          <td class="mono">${inc.id}</td>
+          <td>${inc.title}</td>
+          <td><span class="badge ${inc.severity}">${inc.risk_score}/100 ${inc.severity}</span></td>
+          <td>${(inc.detected_tactics || []).slice(0, 3).join(", ")}</td>
+          <td class="mono">${inc.feedback_status}</td>
+          <td class="mono">${(inc.mitigations_applied || []).length} applied</td>
+          <td><button data-hist-id="${inc.id}">Inspect</button></td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("button[data-hist-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const found = historyList.find(h => h.id === btn.dataset.histId);
+          if (found) {
+            renderIncident(found);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            toast(`Loaded historical investigation ${found.id}`);
+          }
+        });
+      });
+    }
+
+    async function refreshHistory() {
+      const res = await fetch("/history");
+      if (res.ok) renderHistory(await res.json());
+    }
+
+    function applyResponse(data) {
+      allLogs = data.scored_logs;
+      activeIncidents = data.incidents || [];
+      const selected = activeIncidents[0] || null;
+      renderIncident(selected);
+      renderChart(allLogs);
+      renderLogs();
+      refreshHistory();
+      toast(`Processed ${data.processed} logs (${data.formats_seen.join(", ")}) — ${data.anomalies_detected} anomalies`);
+    }
+
+    async function runEndpoint(url) {
+      const res = await fetch(url, { method: "POST" });
+      if (res.ok) applyResponse(await res.json());
+    }
+
+    async function pollLiveState() {
+      const res = await fetch("/stream/state");
+      if (!res.ok) return;
+      const state = await res.json();
+      allLogs = state.scored_logs || [];
+      activeIncidents = state.incidents || [];
+      const keep = currentIncident && activeIncidents.find(i => i.id === currentIncident.id);
+      renderIncident(keep || activeIncidents[0] || null);
+      renderChart(allLogs);
+      renderLogs();
+      renderHistory(state.history || []);
+    }
+
+    document.getElementById("btnDemo").addEventListener("click", () => runEndpoint("/demo/run"));
+    document.getElementById("btnMixedDemo").addEventListener("click", () => runEndpoint("/demo/run-mixed"));
+    document.getElementById("btnToggleRaw").addEventListener("click", () => {
+      document.getElementById("rawDrawer").classList.toggle("open");
+    });
+
+    document.getElementById("btnLiveToggle").addEventListener("click", () => {
+      const btn = document.getElementById("btnLiveToggle");
+      if (liveTimer) {
+        clearInterval(liveTimer);
+        liveTimer = null;
+        btn.textContent = "Live Feed: OFF";
+        btn.classList.remove("live-on");
+      } else {
+        pollLiveState();
+        liveTimer = setInterval(pollLiveState, 2500);
+        btn.textContent = "Live Feed: ON";
+        btn.classList.add("live-on");
+        toast("Live auto-refresh enabled (2.5s polling)");
+      }
+    });
+
+    document.getElementById("btnLoadSampleRaw").addEventListener("click", () => {
+      document.getElementById("rawInput").value =
+        `<Event><System><TimeCreated SystemTime="2026-12-28T02:19:40Z"/><Computer>WKSTN-042</Computer></System><EventData><Data Name="TargetUserName">rohan.sharma</Data><Data Name="CommandLine">psexec.exe \\\\PROD-DB-01 -u rohan.sharma cmd.exe /c whoami</Data></EventData></Event>`;
+    });
+
+    document.getElementById("btnSubmitRaw").addEventListener("click", async () => {
+      const payload = document.getElementById("rawInput").value.trim();
+      if (!payload) { toast("Paste a log first"); return; }
+      const default_source = document.getElementById("rawSourceHint").value || null;
+      const reset_window = document.getElementById("rawResetWindow").checked;
+      const res = await fetch("/ingest/raw", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ payload, default_source, reset_window })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast(`Parse error: ${data.detail}`);
+        return;
+      }
+      allLogs = reset_window ? data.scored_logs : [...allLogs, ...data.scored_logs];
+      activeIncidents = data.incidents || [];
+      renderIncident(activeIncidents[0] || null);
+      renderChart(allLogs);
+      renderLogs();
+      refreshHistory();
+      toast(`Normalized ${data.processed} log(s) from ${data.formats_seen.join(", ")}`);
+    });
+
+    document.getElementById("btnRetrain").addEventListener("click", async () => {
+      const res = await fetch("/retrain", { method: "POST" });
+      const data = await res.json();
+      toast(`Retrained models (${data.feedback_samples_used} feedback samples)`);
+    });
+
+    async function sendFeedback(decision) {
+      if (!currentIncident) return;
+      const res = await fetch(`/incidents/${currentIncident.id}/feedback`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ decision })
+      });
+      if (res.ok) {
+        currentIncident.feedback_status = decision;
+        renderIncident(currentIncident);
+        refreshHistory();
+        toast(`Saved feedback: ${decision}`);
+      }
+    }
+    document.getElementById("btnConfirm").addEventListener("click", () => sendFeedback("confirmed_threat"));
+    document.getElementById("btnFalsePos").addEventListener("click", () => sendFeedback("false_positive"));
+
+    document.getElementById("filterBar").querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.source;
+        renderLogs();
+      });
+    });
+
+    runEndpoint("/demo/run-mixed");
+  </script>
+</body>
+</html>

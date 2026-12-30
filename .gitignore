@@ -1,0 +1,10 @@
+# Python / virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local runtime databases & PowerPoint lock files
+artifacts/*.db
+~$*.pptx
+*.log

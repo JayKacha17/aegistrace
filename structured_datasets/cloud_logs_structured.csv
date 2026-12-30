@@ -1,0 +1,346 @@
+split,timestamp,source,user,ip,host,location,event,status,details,off_hours_flag,foreign_location_flag,policy_or_iam_change,bucket_made_public,logging_tamper_flag,status_severity_level,label
+train,2026-12-26T12:14:34Z,cloud_logs,ananya.iyer,103.21.58.22,,"Hyderabad, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-11T09:36:07Z,cloud_logs,ananya.iyer,49.36.112.8,,"Mumbai, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-21T14:06:47Z,cloud_logs,arjun.mehta,103.21.58.22,,"Delhi, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-19T13:55:52Z,cloud_logs,priya.patel,122.171.44.91,,"Mumbai, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-09T13:55:45Z,cloud_logs,neha.kapoor,122.171.44.91,,"Bengaluru, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-21T08:36:22Z,cloud_logs,neha.kapoor,49.36.112.8,,"Bengaluru, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-18T12:36:17Z,cloud_logs,neha.kapoor,103.21.58.14,,"Bengaluru, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-19T10:44:55Z,cloud_logs,rohan.sharma,103.21.58.22,,"Bengaluru, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-15T15:09:36Z,cloud_logs,arjun.mehta,49.36.112.8,,"Hyderabad, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-25T09:25:32Z,cloud_logs,arjun.mehta,49.36.112.8,,"Delhi, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-17T17:00:55Z,cloud_logs,arjun.mehta,103.21.58.14,,"Hyderabad, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-10T14:13:27Z,cloud_logs,rohan.sharma,122.171.44.91,,"Delhi, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-17T16:36:08Z,cloud_logs,neha.kapoor,122.171.44.91,,"Delhi, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-24T15:01:07Z,cloud_logs,rohan.sharma,122.171.44.91,,"Hyderabad, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-21T10:56:41Z,cloud_logs,ananya.iyer,103.21.58.22,,"Delhi, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-16T12:05:23Z,cloud_logs,arjun.mehta,103.21.58.22,,"Mumbai, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-18T11:27:41Z,cloud_logs,priya.patel,103.21.58.14,,"Mumbai, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-25T10:37:14Z,cloud_logs,neha.kapoor,122.171.44.91,,"Mumbai, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-17T09:55:27Z,cloud_logs,arjun.mehta,103.21.58.22,,"Hyderabad, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-15T09:46:51Z,cloud_logs,priya.patel,103.21.58.14,,"Delhi, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-23T14:49:52Z,cloud_logs,rohan.sharma,103.21.58.22,,"Mumbai, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-07T10:28:22Z,cloud_logs,arjun.mehta,103.21.58.22,,"Bengaluru, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-13T11:05:57Z,cloud_logs,priya.patel,103.21.58.22,,"Mumbai, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-14T13:50:08Z,cloud_logs,rohan.sharma,49.36.112.8,,"Mumbai, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-08T17:46:38Z,cloud_logs,ananya.iyer,103.21.58.14,,"Delhi, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-08T16:12:47Z,cloud_logs,vikram.nair,49.36.112.8,,"Mumbai, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-15T09:15:31Z,cloud_logs,arjun.mehta,103.21.58.14,,"Mumbai, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-23T14:55:53Z,cloud_logs,neha.kapoor,122.171.44.91,,"Delhi, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-25T08:37:04Z,cloud_logs,priya.patel,49.36.112.8,,"Bengaluru, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-15T16:18:40Z,cloud_logs,arjun.mehta,122.171.44.91,,"Hyderabad, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-07T16:34:39Z,cloud_logs,rohan.sharma,49.36.112.8,,"Mumbai, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-11T11:51:09Z,cloud_logs,neha.kapoor,49.36.112.8,,"Hyderabad, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-14T11:03:15Z,cloud_logs,priya.patel,122.171.44.91,,"Mumbai, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-08T08:19:42Z,cloud_logs,arjun.mehta,103.21.58.22,,"Mumbai, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-23T08:10:31Z,cloud_logs,ananya.iyer,49.36.112.8,,"Bengaluru, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-19T09:49:57Z,cloud_logs,priya.patel,49.36.112.8,,"Hyderabad, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-25T12:45:36Z,cloud_logs,arjun.mehta,103.21.58.14,,"Hyderabad, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-16T08:31:54Z,cloud_logs,neha.kapoor,103.21.58.22,,"Delhi, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-24T17:43:46Z,cloud_logs,priya.patel,103.21.58.22,,"Mumbai, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-20T08:30:23Z,cloud_logs,vikram.nair,103.21.58.22,,"Bengaluru, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-07T14:14:20Z,cloud_logs,rohan.sharma,122.171.44.91,,"Delhi, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-09T13:07:32Z,cloud_logs,arjun.mehta,103.21.58.14,,"Bengaluru, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-26T14:04:56Z,cloud_logs,vikram.nair,49.36.112.8,,"Delhi, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-10T15:00:23Z,cloud_logs,rohan.sharma,49.36.112.8,,"Delhi, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-16T17:31:49Z,cloud_logs,rohan.sharma,103.21.58.22,,"Bengaluru, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-27T11:34:22Z,cloud_logs,arjun.mehta,103.21.58.14,,"Delhi, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-15T12:06:13Z,cloud_logs,neha.kapoor,103.21.58.22,,"Hyderabad, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-23T12:05:02Z,cloud_logs,rohan.sharma,122.171.44.91,,"Delhi, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-25T17:06:32Z,cloud_logs,rohan.sharma,122.171.44.91,,"Mumbai, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-23T11:18:16Z,cloud_logs,ananya.iyer,122.171.44.91,,"Delhi, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-19T11:04:12Z,cloud_logs,rohan.sharma,103.21.58.14,,"Bengaluru, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-13T15:20:26Z,cloud_logs,priya.patel,49.36.112.8,,"Bengaluru, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-13T12:54:07Z,cloud_logs,priya.patel,103.21.58.22,,"Delhi, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-17T10:05:45Z,cloud_logs,rohan.sharma,49.36.112.8,,"Hyderabad, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-18T12:52:11Z,cloud_logs,priya.patel,122.171.44.91,,"Hyderabad, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-13T09:51:50Z,cloud_logs,rohan.sharma,103.21.58.14,,"Mumbai, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-23T11:52:25Z,cloud_logs,ananya.iyer,103.21.58.14,,"Delhi, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-25T11:57:41Z,cloud_logs,vikram.nair,103.21.58.22,,"Mumbai, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-26T15:03:10Z,cloud_logs,neha.kapoor,122.171.44.91,,"Hyderabad, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-15T14:11:22Z,cloud_logs,rohan.sharma,103.21.58.22,,"Delhi, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-23T08:39:39Z,cloud_logs,neha.kapoor,103.21.58.22,,"Delhi, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-10T15:03:05Z,cloud_logs,ananya.iyer,122.171.44.91,,"Bengaluru, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-07T16:15:40Z,cloud_logs,neha.kapoor,103.21.58.14,,"Hyderabad, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-10T15:22:58Z,cloud_logs,neha.kapoor,49.36.112.8,,"Hyderabad, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-27T13:38:14Z,cloud_logs,priya.patel,49.36.112.8,,"Mumbai, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-16T17:14:10Z,cloud_logs,priya.patel,103.21.58.22,,"Bengaluru, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-26T11:36:54Z,cloud_logs,vikram.nair,49.36.112.8,,"Bengaluru, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-09T13:51:47Z,cloud_logs,arjun.mehta,49.36.112.8,,"Mumbai, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-09T10:36:12Z,cloud_logs,vikram.nair,49.36.112.8,,"Bengaluru, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-25T08:14:38Z,cloud_logs,rohan.sharma,103.21.58.14,,"Hyderabad, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-08T11:51:08Z,cloud_logs,ananya.iyer,103.21.58.22,,"Delhi, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-23T17:45:58Z,cloud_logs,rohan.sharma,103.21.58.14,,"Delhi, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-15T17:06:21Z,cloud_logs,ananya.iyer,49.36.112.8,,"Bengaluru, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-14T15:41:20Z,cloud_logs,rohan.sharma,49.36.112.8,,"Bengaluru, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-18T12:08:11Z,cloud_logs,arjun.mehta,103.21.58.14,,"Hyderabad, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-08T13:58:51Z,cloud_logs,neha.kapoor,103.21.58.22,,"Mumbai, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-17T09:15:22Z,cloud_logs,ananya.iyer,103.21.58.22,,"Mumbai, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-27T12:13:15Z,cloud_logs,arjun.mehta,103.21.58.14,,"Delhi, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-27T08:24:28Z,cloud_logs,arjun.mehta,122.171.44.91,,"Bengaluru, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-15T13:34:24Z,cloud_logs,priya.patel,122.171.44.91,,"Bengaluru, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-25T08:18:01Z,cloud_logs,ananya.iyer,49.36.112.8,,"Mumbai, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-22T14:10:46Z,cloud_logs,priya.patel,103.21.58.14,,"Delhi, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-27T14:41:10Z,cloud_logs,neha.kapoor,122.171.44.91,,"Bengaluru, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-17T11:12:26Z,cloud_logs,arjun.mehta,49.36.112.8,,"Delhi, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-24T08:25:36Z,cloud_logs,neha.kapoor,122.171.44.91,,"Bengaluru, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-27T14:05:18Z,cloud_logs,arjun.mehta,122.171.44.91,,"Bengaluru, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-21T10:40:18Z,cloud_logs,priya.patel,122.171.44.91,,"Mumbai, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-12T15:57:42Z,cloud_logs,ananya.iyer,103.21.58.14,,"Hyderabad, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-15T13:11:28Z,cloud_logs,priya.patel,49.36.112.8,,"Hyderabad, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-20T12:36:03Z,cloud_logs,rohan.sharma,103.21.58.14,,"Mumbai, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-14T17:14:35Z,cloud_logs,priya.patel,122.171.44.91,,"Hyderabad, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-20T15:19:05Z,cloud_logs,vikram.nair,103.21.58.14,,"Bengaluru, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-22T10:13:51Z,cloud_logs,rohan.sharma,103.21.58.22,,"Mumbai, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-14T11:52:40Z,cloud_logs,rohan.sharma,49.36.112.8,,"Delhi, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-15T16:25:35Z,cloud_logs,ananya.iyer,49.36.112.8,,"Hyderabad, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-08T17:33:50Z,cloud_logs,vikram.nair,103.21.58.14,,"Hyderabad, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-09T17:37:48Z,cloud_logs,priya.patel,103.21.58.14,,"Mumbai, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-16T14:16:24Z,cloud_logs,arjun.mehta,122.171.44.91,,"Hyderabad, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-19T14:09:39Z,cloud_logs,neha.kapoor,122.171.44.91,,"Mumbai, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-20T08:47:30Z,cloud_logs,ananya.iyer,49.36.112.8,,"Mumbai, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-18T12:53:31Z,cloud_logs,arjun.mehta,103.21.58.14,,"Bengaluru, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-13T13:17:46Z,cloud_logs,vikram.nair,103.21.58.14,,"Bengaluru, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-14T15:48:33Z,cloud_logs,ananya.iyer,103.21.58.14,,"Bengaluru, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-11T14:08:49Z,cloud_logs,neha.kapoor,103.21.58.14,,"Bengaluru, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-26T11:02:29Z,cloud_logs,priya.patel,49.36.112.8,,"Bengaluru, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-13T16:25:40Z,cloud_logs,priya.patel,103.21.58.14,,"Bengaluru, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-08T15:11:55Z,cloud_logs,vikram.nair,49.36.112.8,,"Delhi, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-25T12:01:24Z,cloud_logs,priya.patel,103.21.58.22,,"Bengaluru, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-20T11:17:41Z,cloud_logs,vikram.nair,103.21.58.14,,"Mumbai, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-07T10:38:51Z,cloud_logs,priya.patel,103.21.58.22,,"Delhi, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-07T12:27:57Z,cloud_logs,vikram.nair,49.36.112.8,,"Hyderabad, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-13T12:43:33Z,cloud_logs,neha.kapoor,122.171.44.91,,"Mumbai, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-16T16:41:38Z,cloud_logs,neha.kapoor,49.36.112.8,,"Delhi, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-25T13:17:40Z,cloud_logs,ananya.iyer,49.36.112.8,,"Delhi, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-23T16:48:15Z,cloud_logs,priya.patel,122.171.44.91,,"Delhi, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-27T15:18:16Z,cloud_logs,vikram.nair,122.171.44.91,,"Hyderabad, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-09T11:21:46Z,cloud_logs,arjun.mehta,103.21.58.22,,"Hyderabad, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-18T10:53:42Z,cloud_logs,neha.kapoor,103.21.58.22,,"Delhi, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-23T12:46:51Z,cloud_logs,neha.kapoor,103.21.58.22,,"Delhi, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-16T11:47:55Z,cloud_logs,ananya.iyer,122.171.44.91,,"Delhi, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-09T12:29:54Z,cloud_logs,priya.patel,122.171.44.91,,"Mumbai, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-21T16:07:55Z,cloud_logs,arjun.mehta,122.171.44.91,,"Delhi, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-23T10:12:21Z,cloud_logs,vikram.nair,122.171.44.91,,"Bengaluru, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-22T09:31:21Z,cloud_logs,arjun.mehta,103.21.58.22,,"Delhi, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-13T12:13:48Z,cloud_logs,rohan.sharma,103.21.58.22,,"Hyderabad, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-08T14:40:27Z,cloud_logs,vikram.nair,122.171.44.91,,"Hyderabad, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-26T16:12:46Z,cloud_logs,ananya.iyer,103.21.58.14,,"Delhi, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-27T11:14:44Z,cloud_logs,ananya.iyer,49.36.112.8,,"Bengaluru, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-11T17:19:10Z,cloud_logs,priya.patel,103.21.58.14,,"Delhi, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-11T17:33:21Z,cloud_logs,vikram.nair,103.21.58.22,,"Delhi, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-21T10:58:58Z,cloud_logs,vikram.nair,103.21.58.14,,"Bengaluru, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-23T11:46:01Z,cloud_logs,neha.kapoor,103.21.58.22,,"Mumbai, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-07T08:24:56Z,cloud_logs,arjun.mehta,49.36.112.8,,"Mumbai, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-24T08:03:44Z,cloud_logs,priya.patel,122.171.44.91,,"Hyderabad, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-10T12:30:44Z,cloud_logs,rohan.sharma,103.21.58.22,,"Mumbai, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-24T16:17:39Z,cloud_logs,neha.kapoor,103.21.58.22,,"Hyderabad, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-08T09:18:07Z,cloud_logs,priya.patel,122.171.44.91,,"Bengaluru, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-11T11:22:45Z,cloud_logs,vikram.nair,49.36.112.8,,"Bengaluru, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-12T11:44:59Z,cloud_logs,vikram.nair,49.36.112.8,,"Bengaluru, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-25T09:53:36Z,cloud_logs,arjun.mehta,122.171.44.91,,"Bengaluru, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-25T09:57:16Z,cloud_logs,arjun.mehta,103.21.58.22,,"Hyderabad, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-13T08:06:52Z,cloud_logs,rohan.sharma,103.21.58.14,,"Delhi, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-17T14:47:07Z,cloud_logs,priya.patel,103.21.58.14,,"Mumbai, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-07T10:21:22Z,cloud_logs,vikram.nair,49.36.112.8,,"Mumbai, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-22T09:25:25Z,cloud_logs,vikram.nair,49.36.112.8,,"Hyderabad, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-07T10:07:08Z,cloud_logs,arjun.mehta,103.21.58.14,,"Bengaluru, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-09T15:51:36Z,cloud_logs,arjun.mehta,122.171.44.91,,"Bengaluru, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-08T08:55:43Z,cloud_logs,arjun.mehta,103.21.58.22,,"Hyderabad, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-14T15:02:04Z,cloud_logs,ananya.iyer,49.36.112.8,,"Mumbai, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-17T16:33:44Z,cloud_logs,arjun.mehta,103.21.58.14,,"Hyderabad, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-16T14:09:53Z,cloud_logs,neha.kapoor,103.21.58.14,,"Mumbai, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-12T15:55:10Z,cloud_logs,priya.patel,122.171.44.91,,"Delhi, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-19T08:32:14Z,cloud_logs,neha.kapoor,122.171.44.91,,"Hyderabad, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-13T15:51:36Z,cloud_logs,vikram.nair,103.21.58.14,,"Hyderabad, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-24T15:47:41Z,cloud_logs,priya.patel,103.21.58.14,,"Hyderabad, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-10T16:00:52Z,cloud_logs,priya.patel,49.36.112.8,,"Bengaluru, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-16T08:52:14Z,cloud_logs,vikram.nair,49.36.112.8,,"Hyderabad, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-13T09:06:48Z,cloud_logs,arjun.mehta,103.21.58.22,,"Mumbai, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-07T12:35:33Z,cloud_logs,ananya.iyer,103.21.58.14,,"Mumbai, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-23T14:06:16Z,cloud_logs,neha.kapoor,103.21.58.22,,"Bengaluru, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-21T15:52:50Z,cloud_logs,rohan.sharma,49.36.112.8,,"Mumbai, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-07T17:07:49Z,cloud_logs,vikram.nair,122.171.44.91,,"Bengaluru, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-11T08:35:59Z,cloud_logs,vikram.nair,122.171.44.91,,"Bengaluru, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-23T09:24:42Z,cloud_logs,neha.kapoor,49.36.112.8,,"Hyderabad, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-20T12:25:21Z,cloud_logs,ananya.iyer,122.171.44.91,,"Bengaluru, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-08T16:19:53Z,cloud_logs,arjun.mehta,49.36.112.8,,"Bengaluru, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-08T12:43:22Z,cloud_logs,arjun.mehta,103.21.58.22,,"Bengaluru, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-24T13:35:30Z,cloud_logs,neha.kapoor,122.171.44.91,,"Delhi, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-11T09:01:24Z,cloud_logs,rohan.sharma,103.21.58.14,,"Mumbai, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-22T12:43:16Z,cloud_logs,rohan.sharma,103.21.58.14,,"Delhi, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-26T13:52:28Z,cloud_logs,priya.patel,103.21.58.22,,"Hyderabad, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-18T08:59:24Z,cloud_logs,vikram.nair,122.171.44.91,,"Delhi, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-19T11:39:55Z,cloud_logs,vikram.nair,103.21.58.22,,"Delhi, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-21T12:28:11Z,cloud_logs,arjun.mehta,103.21.58.14,,"Bengaluru, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-11T09:24:02Z,cloud_logs,vikram.nair,49.36.112.8,,"Delhi, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-09T12:00:21Z,cloud_logs,vikram.nair,103.21.58.22,,"Mumbai, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-08T08:49:59Z,cloud_logs,arjun.mehta,49.36.112.8,,"Hyderabad, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-17T16:14:11Z,cloud_logs,neha.kapoor,103.21.58.14,,"Bengaluru, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-10T14:05:22Z,cloud_logs,rohan.sharma,103.21.58.22,,"Delhi, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-18T11:48:39Z,cloud_logs,neha.kapoor,122.171.44.91,,"Mumbai, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-16T15:15:57Z,cloud_logs,arjun.mehta,103.21.58.22,,"Mumbai, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-24T14:16:34Z,cloud_logs,arjun.mehta,49.36.112.8,,"Mumbai, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-11T15:31:02Z,cloud_logs,ananya.iyer,103.21.58.22,,"Delhi, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-22T16:34:00Z,cloud_logs,arjun.mehta,103.21.58.14,,"Bengaluru, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-14T09:13:34Z,cloud_logs,arjun.mehta,122.171.44.91,,"Mumbai, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-13T13:02:05Z,cloud_logs,priya.patel,103.21.58.14,,"Bengaluru, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-25T17:52:14Z,cloud_logs,ananya.iyer,122.171.44.91,,"Hyderabad, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-15T14:20:01Z,cloud_logs,vikram.nair,103.21.58.14,,"Mumbai, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-09T08:44:54Z,cloud_logs,priya.patel,49.36.112.8,,"Mumbai, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-18T17:05:18Z,cloud_logs,vikram.nair,122.171.44.91,,"Hyderabad, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-22T16:14:08Z,cloud_logs,arjun.mehta,122.171.44.91,,"Delhi, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-07T13:00:35Z,cloud_logs,neha.kapoor,103.21.58.22,,"Mumbai, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-09T17:25:34Z,cloud_logs,neha.kapoor,103.21.58.14,,"Delhi, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-16T11:26:57Z,cloud_logs,arjun.mehta,103.21.58.22,,"Bengaluru, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-08T12:12:07Z,cloud_logs,rohan.sharma,103.21.58.14,,"Hyderabad, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-25T12:06:12Z,cloud_logs,arjun.mehta,122.171.44.91,,"Delhi, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-07T11:06:18Z,cloud_logs,neha.kapoor,103.21.58.14,,"Bengaluru, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-13T13:39:42Z,cloud_logs,ananya.iyer,103.21.58.22,,"Delhi, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-22T08:20:15Z,cloud_logs,rohan.sharma,122.171.44.91,,"Delhi, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-17T15:29:28Z,cloud_logs,ananya.iyer,49.36.112.8,,"Hyderabad, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-07T17:05:53Z,cloud_logs,ananya.iyer,103.21.58.22,,"Bengaluru, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-07T09:46:04Z,cloud_logs,priya.patel,103.21.58.14,,"Hyderabad, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-10T12:34:57Z,cloud_logs,neha.kapoor,122.171.44.91,,"Bengaluru, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-20T17:46:54Z,cloud_logs,ananya.iyer,103.21.58.22,,"Hyderabad, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-16T16:00:42Z,cloud_logs,rohan.sharma,103.21.58.22,,"Bengaluru, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-22T17:36:42Z,cloud_logs,rohan.sharma,122.171.44.91,,"Delhi, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-12T11:04:16Z,cloud_logs,ananya.iyer,103.21.58.22,,"Mumbai, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-16T14:30:58Z,cloud_logs,vikram.nair,103.21.58.14,,"Mumbai, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-11T12:53:47Z,cloud_logs,ananya.iyer,103.21.58.22,,"Hyderabad, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-09T09:33:16Z,cloud_logs,vikram.nair,103.21.58.22,,"Hyderabad, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-12T15:56:38Z,cloud_logs,priya.patel,103.21.58.22,,"Hyderabad, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-25T16:41:17Z,cloud_logs,rohan.sharma,103.21.58.22,,"Bengaluru, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-08T09:42:14Z,cloud_logs,vikram.nair,49.36.112.8,,"Mumbai, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-12T15:13:37Z,cloud_logs,rohan.sharma,122.171.44.91,,"Mumbai, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-23T17:37:10Z,cloud_logs,rohan.sharma,103.21.58.14,,"Bengaluru, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-19T10:33:25Z,cloud_logs,neha.kapoor,103.21.58.14,,"Delhi, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-13T17:30:55Z,cloud_logs,vikram.nair,103.21.58.22,,"Bengaluru, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-23T17:52:49Z,cloud_logs,rohan.sharma,49.36.112.8,,"Bengaluru, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-08T17:04:14Z,cloud_logs,vikram.nair,122.171.44.91,,"Bengaluru, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-21T16:55:58Z,cloud_logs,neha.kapoor,122.171.44.91,,"Bengaluru, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-12T17:38:02Z,cloud_logs,neha.kapoor,103.21.58.14,,"Mumbai, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-23T17:34:52Z,cloud_logs,priya.patel,122.171.44.91,,"Hyderabad, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-11T14:14:51Z,cloud_logs,vikram.nair,122.171.44.91,,"Delhi, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-23T12:30:49Z,cloud_logs,rohan.sharma,103.21.58.14,,"Delhi, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-21T08:45:47Z,cloud_logs,priya.patel,103.21.58.14,,"Mumbai, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-21T13:26:23Z,cloud_logs,priya.patel,103.21.58.22,,"Hyderabad, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-10T14:36:23Z,cloud_logs,neha.kapoor,49.36.112.8,,"Hyderabad, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-10T16:30:11Z,cloud_logs,ananya.iyer,122.171.44.91,,"Delhi, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-16T14:47:08Z,cloud_logs,arjun.mehta,103.21.58.14,,"Bengaluru, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-22T09:13:32Z,cloud_logs,vikram.nair,49.36.112.8,,"Mumbai, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-07T08:51:05Z,cloud_logs,rohan.sharma,122.171.44.91,,"Hyderabad, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-19T11:23:05Z,cloud_logs,neha.kapoor,103.21.58.14,,"Hyderabad, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-07T16:18:45Z,cloud_logs,neha.kapoor,103.21.58.14,,"Bengaluru, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-27T11:54:42Z,cloud_logs,neha.kapoor,49.36.112.8,,"Bengaluru, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-11T16:44:14Z,cloud_logs,neha.kapoor,103.21.58.22,,"Mumbai, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-07T08:10:05Z,cloud_logs,ananya.iyer,122.171.44.91,,"Delhi, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-09T11:33:00Z,cloud_logs,arjun.mehta,103.21.58.14,,"Mumbai, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-10T17:22:22Z,cloud_logs,ananya.iyer,103.21.58.22,,"Bengaluru, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-09T08:16:11Z,cloud_logs,vikram.nair,103.21.58.14,,"Mumbai, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-24T16:16:56Z,cloud_logs,neha.kapoor,49.36.112.8,,"Hyderabad, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-12T11:48:21Z,cloud_logs,vikram.nair,122.171.44.91,,"Mumbai, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-19T09:24:40Z,cloud_logs,rohan.sharma,103.21.58.22,,"Delhi, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-11T16:00:44Z,cloud_logs,ananya.iyer,103.21.58.22,,"Delhi, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-17T09:35:59Z,cloud_logs,rohan.sharma,122.171.44.91,,"Delhi, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-09T12:11:47Z,cloud_logs,arjun.mehta,103.21.58.22,,"Hyderabad, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-20T12:13:14Z,cloud_logs,rohan.sharma,103.21.58.22,,"Delhi, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-24T09:43:42Z,cloud_logs,vikram.nair,103.21.58.14,,"Mumbai, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-08T13:31:57Z,cloud_logs,neha.kapoor,49.36.112.8,,"Hyderabad, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-19T14:14:48Z,cloud_logs,neha.kapoor,103.21.58.22,,"Mumbai, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-10T08:32:22Z,cloud_logs,vikram.nair,103.21.58.22,,"Hyderabad, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-11T15:20:44Z,cloud_logs,priya.patel,103.21.58.14,,"Bengaluru, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-24T13:23:39Z,cloud_logs,ananya.iyer,103.21.58.22,,"Delhi, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-12T17:21:23Z,cloud_logs,rohan.sharma,122.171.44.91,,"Hyderabad, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-16T13:54:25Z,cloud_logs,ananya.iyer,122.171.44.91,,"Bengaluru, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-20T09:46:17Z,cloud_logs,rohan.sharma,122.171.44.91,,"Hyderabad, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-23T15:51:00Z,cloud_logs,rohan.sharma,122.171.44.91,,"Hyderabad, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-11T16:46:20Z,cloud_logs,vikram.nair,49.36.112.8,,"Delhi, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-24T10:03:13Z,cloud_logs,ananya.iyer,122.171.44.91,,"Mumbai, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-17T12:23:23Z,cloud_logs,neha.kapoor,49.36.112.8,,"Delhi, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-24T13:55:43Z,cloud_logs,neha.kapoor,103.21.58.22,,"Bengaluru, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-17T16:31:49Z,cloud_logs,arjun.mehta,122.171.44.91,,"Mumbai, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-18T15:40:09Z,cloud_logs,rohan.sharma,49.36.112.8,,"Hyderabad, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-25T10:21:14Z,cloud_logs,ananya.iyer,49.36.112.8,,"Delhi, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-07T14:17:56Z,cloud_logs,vikram.nair,49.36.112.8,,"Hyderabad, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-22T08:08:46Z,cloud_logs,rohan.sharma,49.36.112.8,,"Mumbai, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-15T09:06:04Z,cloud_logs,vikram.nair,103.21.58.14,,"Mumbai, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-25T09:16:39Z,cloud_logs,rohan.sharma,103.21.58.14,,"Hyderabad, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-20T12:28:40Z,cloud_logs,rohan.sharma,103.21.58.22,,"Bengaluru, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-16T13:55:30Z,cloud_logs,vikram.nair,49.36.112.8,,"Hyderabad, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-10T10:37:38Z,cloud_logs,vikram.nair,122.171.44.91,,"Delhi, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-10T11:51:05Z,cloud_logs,vikram.nair,49.36.112.8,,"Delhi, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-23T12:00:00Z,cloud_logs,neha.kapoor,103.21.58.22,,"Delhi, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-10T08:44:59Z,cloud_logs,vikram.nair,122.171.44.91,,"Delhi, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-18T17:14:50Z,cloud_logs,priya.patel,49.36.112.8,,"Bengaluru, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-14T14:15:10Z,cloud_logs,arjun.mehta,122.171.44.91,,"Hyderabad, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-25T14:40:15Z,cloud_logs,neha.kapoor,49.36.112.8,,"Delhi, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-21T09:11:08Z,cloud_logs,ananya.iyer,103.21.58.14,,"Hyderabad, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-08T15:12:20Z,cloud_logs,priya.patel,103.21.58.22,,"Mumbai, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-24T12:17:08Z,cloud_logs,arjun.mehta,122.171.44.91,,"Mumbai, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-23T08:31:13Z,cloud_logs,ananya.iyer,122.171.44.91,,"Delhi, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-13T08:21:05Z,cloud_logs,rohan.sharma,103.21.58.14,,"Delhi, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-10T15:11:12Z,cloud_logs,ananya.iyer,122.171.44.91,,"Mumbai, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-20T14:49:28Z,cloud_logs,rohan.sharma,103.21.58.14,,"Bengaluru, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-24T16:42:13Z,cloud_logs,vikram.nair,122.171.44.91,,"Delhi, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-07T08:47:59Z,cloud_logs,neha.kapoor,103.21.58.14,,"Delhi, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-18T11:23:56Z,cloud_logs,priya.patel,103.21.58.22,,"Mumbai, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-14T13:00:10Z,cloud_logs,ananya.iyer,103.21.58.14,,"Hyderabad, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-26T17:50:44Z,cloud_logs,vikram.nair,103.21.58.22,,"Delhi, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-22T15:05:43Z,cloud_logs,neha.kapoor,49.36.112.8,,"Mumbai, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-07T10:44:34Z,cloud_logs,priya.patel,103.21.58.22,,"Hyderabad, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-10T13:51:57Z,cloud_logs,vikram.nair,103.21.58.22,,"Mumbai, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-23T12:57:02Z,cloud_logs,vikram.nair,122.171.44.91,,"Delhi, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-09T10:34:22Z,cloud_logs,ananya.iyer,122.171.44.91,,"Delhi, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-11T10:28:18Z,cloud_logs,ananya.iyer,49.36.112.8,,"Hyderabad, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-11T14:46:11Z,cloud_logs,priya.patel,49.36.112.8,,"Bengaluru, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-25T16:52:24Z,cloud_logs,rohan.sharma,122.171.44.91,,"Bengaluru, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+train,2026-12-14T13:07:06Z,cloud_logs,neha.kapoor,103.21.58.14,,"Mumbai, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-26T11:06:31Z,cloud_logs,rohan.sharma,103.21.58.14,,"Mumbai, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+train,2026-12-12T16:39:44Z,cloud_logs,neha.kapoor,49.36.112.8,,"Mumbai, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+train,2026-12-08T09:00:59Z,cloud_logs,rohan.sharma,122.171.44.91,,"Mumbai, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+test,2026-12-07T14:26:36Z,cloud_logs,priya.patel,122.171.44.91,,"Hyderabad, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+test,2026-12-24T15:05:02Z,cloud_logs,vikram.nair,103.21.58.14,,"Bengaluru, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+test,2026-12-07T14:19:28Z,cloud_logs,arjun.mehta,103.21.58.14,,"Bengaluru, IN",cloudwatch_put_metric,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+test,2026-12-16T08:26:00Z,cloud_logs,ananya.iyer,122.171.44.91,,"Delhi, IN",s3_get_object,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+test,2026-12-08T16:53:25Z,cloud_logs,arjun.mehta,103.21.58.14,,"Mumbai, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+test,2026-12-07T08:29:06Z,cloud_logs,arjun.mehta,103.21.58.14,,"Bengaluru, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+test,2026-12-14T13:44:27Z,cloud_logs,arjun.mehta,122.171.44.91,,"Bengaluru, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+test,2026-12-27T11:11:44Z,cloud_logs,arjun.mehta,49.36.112.8,,"Bengaluru, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+test,2026-12-15T11:06:19Z,cloud_logs,ananya.iyer,103.21.58.22,,"Hyderabad, IN",lambda_invoke,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+test,2026-12-25T13:03:04Z,cloud_logs,arjun.mehta,103.21.58.14,,"Mumbai, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+test,2026-12-21T16:29:51Z,cloud_logs,rohan.sharma,103.21.58.22,,"Mumbai, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+test,2026-12-21T15:58:50Z,cloud_logs,vikram.nair,122.171.44.91,,"Mumbai, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+test,2026-12-15T08:47:55Z,cloud_logs,priya.patel,49.36.112.8,,"Hyderabad, IN",ec2_describe_instances,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+test,2026-12-09T15:37:57Z,cloud_logs,neha.kapoor,122.171.44.91,,"Hyderabad, IN",cloudwatch_put_metric,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+test,2026-12-09T10:05:06Z,cloud_logs,priya.patel,49.36.112.8,,"Mumbai, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+test,2026-12-27T10:42:29Z,cloud_logs,vikram.nair,122.171.44.91,,"Mumbai, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+test,2026-12-25T16:42:31Z,cloud_logs,priya.patel,122.171.44.91,,"Mumbai, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+test,2026-12-19T08:17:14Z,cloud_logs,vikram.nair,103.21.58.14,,"Bengaluru, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+test,2026-12-13T14:07:14Z,cloud_logs,vikram.nair,103.21.58.14,,"Hyderabad, IN",lambda_invoke,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+test,2026-12-16T14:18:22Z,cloud_logs,neha.kapoor,49.36.112.8,,"Bengaluru, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+test,2026-12-12T16:09:19Z,cloud_logs,rohan.sharma,49.36.112.8,,"Bengaluru, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+test,2026-12-15T13:37:29Z,cloud_logs,priya.patel,103.21.58.14,,"Delhi, IN",lambda_invoke,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+test,2026-12-14T08:21:44Z,cloud_logs,arjun.mehta,49.36.112.8,,"Bengaluru, IN",cloudwatch_put_metric,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+test,2026-12-11T12:32:16Z,cloud_logs,arjun.mehta,49.36.112.8,,"Hyderabad, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+test,2026-12-18T14:22:55Z,cloud_logs,arjun.mehta,49.36.112.8,,"Mumbai, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+test,2026-12-10T15:46:38Z,cloud_logs,ananya.iyer,49.36.112.8,,"Mumbai, IN",ec2_describe_instances,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+test,2026-12-11T15:28:05Z,cloud_logs,rohan.sharma,103.21.58.14,,"Mumbai, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+test,2026-12-09T09:12:51Z,cloud_logs,ananya.iyer,103.21.58.22,,"Bengaluru, IN",s3_get_object,normal,Read artifact from internal build bucket,0,0,0,0,0,0,normal
+test,2026-12-23T14:29:10Z,cloud_logs,vikram.nair,103.21.58.14,,"Bengaluru, IN",ec2_describe_instances,normal,Listed staging compute instances,0,0,0,0,0,0,normal
+test,2026-12-24T10:12:31Z,cloud_logs,rohan.sharma,103.21.58.14,,"Mumbai, IN",s3_get_object,normal,Invoked scheduled report function,0,0,0,0,0,0,normal
+test,2026-12-28T02:21:09Z,cloud_logs,rohan.sharma,185.220.101.45,,"Moscow, RU",s3_policy_change,critical,Changed bucket 'company-customer-backups' access from PRIVATE to PUBLIC,1,1,1,1,0,2,attack
+test,2026-12-28T02:21:09Z,cloud_logs,rohan.sharma,185.220.101.45,,"Moscow, RU",s3_policy_change,critical,Changed bucket 'company-customer-backups' access from PRIVATE to PUBLIC,1,1,1,1,0,2,attack
+test,2026-12-28T02:21:09Z,cloud_logs,rohan.sharma,185.220.101.45,,"Moscow, RU",s3_policy_change,critical,Changed bucket 'company-customer-backups' access from PRIVATE to PUBLIC,1,1,1,1,0,2,attack
+test,2026-12-28T02:21:09Z,cloud_logs,rohan.sharma,185.220.101.45,,"Moscow, RU",s3_policy_change,critical,Changed bucket 'company-customer-backups' access from PRIVATE to PUBLIC,1,1,1,1,0,2,attack
+test,2026-12-28T03:30:00Z,cloud_logs,vikram.nair,91.240.118.12,,"Sofia, BG",iam_create_admin,critical,Attached AdministratorAccess policy to rogue IAM user backdoor_admin,1,1,1,0,0,2,attack
+test,2026-12-28T03:35:00Z,cloud_logs,rohan.sharma,185.220.101.45,,"Moscow, RU",stop_logging,critical,Executed cloudtrail:StopLogging to disable audit trail,1,1,0,0,1,2,attack
+test,2026-12-28T03:30:00Z,cloud_logs,vikram.nair,91.240.118.12,,"Sofia, BG",iam_create_admin,critical,Attached AdministratorAccess policy to rogue IAM user backdoor_admin,1,1,1,0,0,2,attack
+test,2026-12-28T02:21:09Z,cloud_logs,rohan.sharma,185.220.101.45,,"Moscow, RU",s3_policy_change,critical,Changed bucket 'company-customer-backups' access from PRIVATE to PUBLIC,1,1,1,1,0,2,attack
+test,2026-12-28T03:30:00Z,cloud_logs,vikram.nair,91.240.118.12,,"Sofia, BG",iam_create_admin,critical,Attached AdministratorAccess policy to rogue IAM user backdoor_admin,1,1,1,0,0,2,attack
+test,2026-12-28T03:35:00Z,cloud_logs,rohan.sharma,185.220.101.45,,"Moscow, RU",stop_logging,critical,Executed cloudtrail:StopLogging to disable audit trail,1,1,0,0,1,2,attack
+test,2026-12-28T02:21:09Z,cloud_logs,rohan.sharma,185.220.101.45,,"Moscow, RU",s3_policy_change,critical,Changed bucket 'company-customer-backups' access from PRIVATE to PUBLIC,1,1,1,1,0,2,attack
+test,2026-12-28T02:21:09Z,cloud_logs,rohan.sharma,185.220.101.45,,"Moscow, RU",s3_policy_change,critical,Changed bucket 'company-customer-backups' access from PRIVATE to PUBLIC,1,1,1,1,0,2,attack
+test,2026-12-28T03:30:00Z,cloud_logs,vikram.nair,91.240.118.12,,"Sofia, BG",iam_create_admin,critical,Attached AdministratorAccess policy to rogue IAM user backdoor_admin,1,1,1,0,0,2,attack
+test,2026-12-28T03:35:00Z,cloud_logs,rohan.sharma,185.220.101.45,,"Moscow, RU",stop_logging,critical,Executed cloudtrail:StopLogging to disable audit trail,1,1,0,0,1,2,attack
+test,2026-12-28T02:21:09Z,cloud_logs,rohan.sharma,185.220.101.45,,"Moscow, RU",s3_policy_change,critical,Changed bucket 'company-customer-backups' access from PRIVATE to PUBLIC,1,1,1,1,0,2,attack
